@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>簡単テトリス</title>
+
+<style>
+body {
+  margin: 0;
+  background: #111;
+  color: white;
+  font-family: sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+canvas {
+  background: black;
+  margin-top: 10px;
+  touch-action: none;
+}
+
+.controls {
+  margin-top: 10px;
+}
+
+button {
+  font-size: 20px;
+  margin: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>テトリス</h1>
+<canvas id="game" width="300" height="600"></canvas>
+
+<div class="controls">
+  <button onclick="playerMove(-1)">←</button>
+  <button onclick="playerRotate()">回転</button>
+  <button onclick="playerMove(1)">→</button>
+  <button onclick="playerDrop()">↓</button>
+  <button onclick="hardDrop()">DROP</button>
+  <button onclick="resetGame()">RESTART</button>
+</div>
+
+<script>
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+
+const COLS = 10;
+const ROWS = 20;
+const BLOCK = 30;
+
+let board;
+let piece;
+
+function createBoard() {
+  return Array.from({ length: ROWS }, () => Array(COLS).fill(0));
+}
+
+function resetGame() {
+  board = createBoard();
+  piece = { x: 4, y: 0 };
+}
+
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillRect(piece.x * BLOCK, piece.y * BLOCK, BLOCK, BLOCK);
+}
+
+function update() {
+  draw();
+  requestAnimationFrame(update);
+}
+
+function playerMove(dir) {
+  piece.x += dir;
+}
+
+function playerDrop() {
+  piece.y++;
+}
+
+function playerRotate() {}
+function hardDrop() { piece.y = 19; }
+
+resetGame();
+update();
+</script>
+
+</body>
+</html>
